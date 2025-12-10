@@ -1,8 +1,10 @@
 import express, {Express, Request, Response} from "express";
-import {BLOGS_PATH, POSTS_PATH, TESTING_PATH} from "./core/paths/paths";
+import {AUTH_PATH, BLOGS_PATH, POSTS_PATH, TESTING_PATH, USERS_PATH} from "./core/paths/paths";
 import {blogsRouter} from "./blogs/router/blogs-router";
 import {testingRouter} from "./testing/router/testing-router";
 import {postsRouter} from "./posts/router/postsRouter";
+import {usersRouter} from "./users/router/usersRouter";
+import {authRouter} from "./auth/router/authRouter";
 
 
 export const setupApp = (app: Express) => {
@@ -14,6 +16,8 @@ export const setupApp = (app: Express) => {
     })
     app.use(BLOGS_PATH, blogsRouter);
     app.use(POSTS_PATH, postsRouter);
+    app.use(USERS_PATH, usersRouter);
+    app.use(AUTH_PATH, authRouter)
     app.use(TESTING_PATH, testingRouter);
 
     return app;
