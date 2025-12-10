@@ -15,7 +15,8 @@ enum sortByFields {
     content = 'content',
     blogId = 'blogId',
     blogName = 'blogName',
-
+    login = 'login',
+    email = 'email',
 }
 
 const pageNumberValidation = query('pageNumber')
@@ -41,12 +42,20 @@ const sortDirectionValidation = query('sortDirection')
 const searchNameTermValidation = query('searchNameTerm')
     .default(null)
 
+const searchLoginTermValidation = query('searchLoginTerm')
+    .default(null)
+
+const searchEmailTermValidation = query('searchEmailTerm')
+    .default(null)
+
 
 export const paginationAndSortingInputValidation = [
     pageNumberValidation,
     pageSizeValidation,
     sortByValidation,
     sortDirectionValidation,
-    searchNameTermValidation
+    searchNameTermValidation,
+    searchLoginTermValidation,
+    searchEmailTermValidation
 ]
 
