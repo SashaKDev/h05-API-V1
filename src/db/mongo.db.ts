@@ -2,9 +2,11 @@ import {Collection, Db, MongoClient} from 'mongodb';
 import {Blog} from "../blogs/types/blog";
 import {Post} from "../posts/types/post";
 import {SETTINGS} from "../core/settings/settings";
+import {User} from "../users/types/user";
 
 export let blogsCollection: Collection<Blog>;
 export let postsCollection: Collection<Post>;
+export let usersCollection: Collection<User>;
 
 export const runDb = async (dbUrl: string) => {
 
@@ -12,6 +14,7 @@ export const runDb = async (dbUrl: string) => {
     const db: Db = client.db(SETTINGS.DB);
     blogsCollection = db.collection('blogs');
     postsCollection = db.collection('posts');
+    usersCollection = db.collection('users');
 
     try {
         await client.connect();
